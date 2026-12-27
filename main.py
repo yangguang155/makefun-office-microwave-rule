@@ -17,6 +17,20 @@ the output directory (see ``main`` below).
 
 import os
 
+# The line is built as three beats, and each one earns its place.
+# First, the 12:17 timestamp: not "a while ago" but a logged minute,
+# which quietly tells the owner that somebody has been keeping
+# records. Second, the eleven beeps and the burrito's own question,
+# "Where is my human?" -- the count proves the abandonment, and the
+# question gives the lunch a small, plaintive voice, so the owner
+# becomes the one who has let somebody down. Third, the promotion
+# to office manager: the politest possible threat, because nothing
+# says "this has been here too long" like it gaining seniority.
+# Ultra-polite framing carries all of it. A blunt note would just
+# be a complaint; "Dear colleague" and "Please collect it" keep the
+# manners immaculate while the evidence underneath gets more and
+# more pointed, and that gap between courtesy and accusation is
+# where the joke lives.
 ENTRY = (
     "Dear colleague, your burrito finished at 12:17 and has beeped "
     "eleven times since. 'Where is my human?' it asks. Please collect "
@@ -31,6 +45,13 @@ def output_path():
     collects results from; when the variable is unset we fall back to
     ``/output``, which is where that harness mounts its volume.
     """
+    # Fallback choice, deliberately boring: if nobody tells us where
+    # the result belongs, assume the harness mount at /output rather
+    # than guessing somewhere clever. An explicit environment
+    # variable always wins, because a caller who bothered to set one
+    # knows better than our default; and if /output turns out not to
+    # be writable at all, main() catches that and writes locally
+    # instead of failing over a one-line joke.
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     return os.path.join(out_dir, "entry.txt")
 
