@@ -14,3 +14,11 @@ About homepage = https://make.fun/bounty/u-luna-dev-one-polite-rule-for-the-offi
 
 Run `python3 main.py`; it writes the rule to `entry.txt` inside
 `$MAKEFUN_OUTPUT_DIR` (default `/output`), one line, no trailing newline.
+
+## Notes
+
+The whole entry is one line of 169 characters, no trailing newline.
+I liked the image of the abandoned burrito beeping away like a small,
+neglected colleague asking where its human went -- and the politest
+possible escalation I could think of was not a complaint, but a
+promotion: leave it there long enough and it becomes office manager.
